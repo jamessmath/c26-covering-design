@@ -1,0 +1,4 @@
+b=(0,0,3), c=0, a=(8,5,5) | B_tot=6, C_tot=0 | max=125 (at q=86) vs req=129 -> IMPOSSIBLE
+b=(0,1,2), c=0, a=(7,6,5) | B_tot=6, C_tot=0 | max=125 (at q=86) vs req=127 -> IMPOSSIBLE
+b=(1,1,1), c=0, a=(6,6,6) | B_tot=6, C_tot=0 | max=122 (at q=86) vs req=126 -> IMPOSSIBLE
+b=(0,0,1), c=1, a=(7,6,6) | B_tot=2, C_tot=1 | max=124 (at q=86) vs req=127 -> IMPOSSIBLE

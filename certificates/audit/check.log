@@ -1,0 +1,8 @@
+c=5 nodes=128291 generated=0
+c=4 nodes=1283602 generated=0
+c=3 nodes=2563042 generated=464
+c=2 nodes=14435106 generated=21680
+c=5 archive expanded and filtered=0 equal=1
+c=4 archive expanded and filtered=0 equal=1
+c=3 archive expanded and filtered=464 equal=1
+c=2 archive expanded and filtered=21680 equal=1

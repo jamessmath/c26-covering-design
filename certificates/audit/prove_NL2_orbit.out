@@ -1,0 +1,5 @@
+2-Level Orbit-Reduced Exact NL-2 Certificate (4 cores, |Aut(A,B)|=40320)
+c=5 (m=14, g=3): orbit_tasks=34 nodes_m4=18962 valid_m4=1746 valid_M=0 FULL_SOLS=0 time=0.01s
+c=4 (m=13, g=4): orbit_tasks=71 nodes_m4=42780 valid_m4=6030 valid_M=0 FULL_SOLS=0 time=0.03s
+c=3 (m=12, g=5): orbit_tasks=83 nodes_m4=54248 valid_m4=15631 valid_M=54 FULL_SOLS=0 time=3.33s
+c=2 (m=11, g=6): orbit_tasks=83 nodes_m4=60240 valid_m4=33591 valid_M=6342 FULL_SOLS=0 time=50.23s

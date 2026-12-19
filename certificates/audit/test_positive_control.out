@@ -1,0 +1,4 @@
+[POSITIVE CONTROL PASS] Valid (25,8,2) covering verified: 25 sets, deg=8, 21 4-sets all satisfy exact excess-4 identity!
+[ORBIT INVARIANCE PASS] tp=0: |G0|=40320, |U1|=85 (100% G0-invariant!)
+[ORBIT INVARIANCE PASS] tp=1: |G0|=1440, |U1|=91 (100% G0-invariant!)
+[ORBIT INVARIANCE PASS] tp=2: |G0|=480, |U1|=62 (100% G0-invariant!)

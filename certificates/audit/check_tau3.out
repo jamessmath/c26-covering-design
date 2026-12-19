@@ -1,0 +1,10 @@
+=== CHECKING ALL CONFIGURATIONS WHERE A 3-SET T HITS ALL 4-SETS (m <= 4) ===
+m=1, b=(0,0,0), c=0, a=(8,8,8) | noM: 185 vs 192 | all: 230 vs 216 -> IMPOSSIBLE
+m=2, b=(0,0,1), c=0, a=(8,7,7) | noM: 165 vs 169 | all: 250 vs 216 -> IMPOSSIBLE
+m=3, b=(0,0,2), c=0, a=(8,6,6) | noM: 145 vs 148 | all: 260 vs 217 -> IMPOSSIBLE
+m=4, b=(0,0,3), c=0, a=(8,5,5) | noM: 130 vs 129 | all: 270 vs 219 -> POSSIBLE
+m=3, b=(0,1,1), c=0, a=(7,7,6) | noM: 145 vs 147 | all: 260 vs 216 -> IMPOSSIBLE
+m=4, b=(0,1,2), c=0, a=(7,6,5) | noM: 130 vs 127 | all: 270 vs 217 -> POSSIBLE
+m=4, b=(1,1,1), c=0, a=(6,6,6) | noM: 130 vs 126 | all: 270 vs 216 -> POSSIBLE
+m=3, b=(0,0,0), c=1, a=(7,7,7) | noM: 145 vs 147 | all: 260 vs 216 -> IMPOSSIBLE
+m=4, b=(0,0,1), c=1, a=(7,6,6) | noM: 130 vs 127 | all: 270 vs 217 -> POSSIBLE

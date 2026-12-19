@@ -1,0 +1,49 @@
+Partition (2, 2, 2, 2): 11 canonical patterns
+Partition (3, 2, 2): 6 canonical patterns
+Partition (3, 3): 2 canonical patterns
+Partition (4, 2): 1 canonical patterns
+TOTAL canonical incidence patterns: 20
+
+=== DETAILED TABLE OF ALL 20 CANONICAL PATTERNS ===
+
+--- Multiplicities (2, 2, 2, 2) (11 patterns) ---
+  # 1 ['{1,2}', '{1,2}', '{1,2}', '{1,2}'] | singles=[3, 3, 7, 7] | inters=[0, 0, 0, 0, 0, 4] | W2(x,y)=0 | PG_twin=False | PG_L0=False
+  # 2 ['{1,2}', '{1,2}', '{1,2}', '{1,3}'] | singles=[3, 4, 6, 7] | inters=[0, 0, 0, 0, 1, 3] | W2(x,y)=0 | PG_twin=False | PG_L0=False
+  # 3 ['{1,2}', '{1,2}', '{1,2}', '{3,4}'] | singles=[4, 4, 6, 6] | inters=[0, 0, 0, 0, 1, 3] | W2(x,y)=0 | PG_twin=False | PG_L0=False
+  # 4 ['{1,2}', '{1,2}', '{1,3}', '{1,3}'] | singles=[3, 5, 5, 7] | inters=[0, 0, 0, 0, 2, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=False
+  # 5 ['{1,2}', '{1,2}', '{1,3}', '{2,3}'] | singles=[4, 4, 5, 7] | inters=[0, 0, 0, 1, 1, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=False
+  # 6 ['{1,2}', '{1,2}', '{1,3}', '{1,4}'] | singles=[3, 5, 6, 6] | inters=[0, 0, 0, 1, 1, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+  # 7 ['{1,2}', '{1,2}', '{1,3}', '{2,4}'] | singles=[4, 4, 6, 6] | inters=[0, 0, 0, 1, 1, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+  # 8 ['{1,2}', '{1,2}', '{1,3}', '{3,4}'] | singles=[4, 5, 5, 6] | inters=[0, 0, 0, 1, 1, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+  # 9 ['{1,2}', '{1,2}', '{3,4}', '{3,4}'] | singles=[5, 5, 5, 5] | inters=[0, 0, 0, 0, 2, 2] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+  #10 ['{1,2}', '{1,3}', '{2,3}', '{1,4}'] | singles=[4, 5, 5, 6] | inters=[0, 0, 1, 1, 1, 1] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+  #11 ['{1,2}', '{1,3}', '{2,4}', '{3,4}'] | singles=[5, 5, 5, 5] | inters=[0, 0, 1, 1, 1, 1] | W2(x,y)=0 | PG_twin=False | PG_L0=True
+
+--- Multiplicities (3, 2, 2) (6 patterns) ---
+  #12 ['{1,2}', '{1,2}', '{1,2,3}'] | singles=[4, 4, 6, 7] | inters=[0, 0, 0, 1, 1, 3] | W2(x,y)=1 | PG_twin=False | PG_L0=False
+  #13 ['{1,2}', '{1,2}', '{1,3,4}'] | singles=[4, 5, 6, 6] | inters=[0, 0, 1, 1, 1, 2] | W2(x,y)=1 | PG_twin=False | PG_L0=True
+  #14 ['{1,2}', '{1,3}', '{1,2,3}'] | singles=[4, 5, 5, 7] | inters=[0, 0, 0, 1, 2, 2] | W2(x,y)=1 | PG_twin=False | PG_L0=False
+  #15 ['{1,2}', '{1,3}', '{1,2,4}'] | singles=[4, 5, 6, 6] | inters=[0, 0, 1, 1, 1, 2] | W2(x,y)=1 | PG_twin=False | PG_L0=True
+  #16 ['{1,2}', '{1,3}', '{2,3,4}'] | singles=[5, 5, 5, 6] | inters=[0, 1, 1, 1, 1, 1] | W2(x,y)=1 | PG_twin=False | PG_L0=True
+  #17 ['{1,2}', '{1,2,3}', '{3,4}'] | singles=[5, 5, 5, 6] | inters=[0, 0, 1, 1, 1, 2] | W2(x,y)=1 | PG_twin=False | PG_L0=True
+
+--- Multiplicities (3, 3) (2 patterns) ---
+  #18 ['{1,2,3}', '{1,2,3}'] | singles=[5, 5, 5, 7] | inters=[0, 0, 0, 2, 2, 2] | W2(x,y)=2 | PG_twin=False | PG_L0=False
+  #19 ['{1,2,3}', '{1,2,4}'] | singles=[5, 5, 6, 6] | inters=[0, 1, 1, 1, 1, 2] | W2(x,y)=2 | PG_twin=False | PG_L0=True
+
+--- Multiplicities (4, 2) (1 patterns) ---
+  #20 ['{1,2}', '{1,2,3,4}'] | singles=[5, 5, 6, 6] | inters=[1, 1, 1, 1, 1, 2] | W2(x,y)=3 | PG_twin=True | PG_L0=True
+
+SUMMARY OF PG(2,3) LINK COMPATIBILITY:
+  Compatible with y != w_x (twin pair): 1/20 (ONLY #20: (4,2))
+  Compatible with y == w_x (singleton L0): 12/20
+  INCOMPATIBLE with ANY PG(2,3)-based link: 19 -> let's count exactly!
+  COMPLETELY FORBIDDEN under PG(2,3) links: 8/20 patterns:
+    FORBIDDEN: (1, (2, 2, 2, 2), ['{1,2}', '{1,2}', '{1,2}', '{1,2}'])
+    FORBIDDEN: (2, (2, 2, 2, 2), ['{1,2}', '{1,2}', '{1,2}', '{1,3}'])
+    FORBIDDEN: (3, (2, 2, 2, 2), ['{1,2}', '{1,2}', '{1,2}', '{3,4}'])
+    FORBIDDEN: (4, (2, 2, 2, 2), ['{1,2}', '{1,2}', '{1,3}', '{1,3}'])
+    FORBIDDEN: (5, (2, 2, 2, 2), ['{1,2}', '{1,2}', '{1,3}', '{2,3}'])
+    FORBIDDEN: (12, (3, 2, 2), ['{1,2}', '{1,2}', '{1,2,3}'])
+    FORBIDDEN: (14, (3, 2, 2), ['{1,2}', '{1,3}', '{1,2,3}'])
+    FORBIDDEN: (18, (3, 3), ['{1,2,3}', '{1,2,3}'])
