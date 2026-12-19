@@ -1,0 +1,9 @@
+[POSITIVE CONTROL PASS] solve_G1_from_filtered recovered planted 5-set G1 with decoys.
+  progress: 1000/6396 checked (3.54s), sols=0
+  progress: 2000/6396 checked (5.26s), sols=0
+  progress: 3000/6396 checked (14.99s), sols=0
+  progress: 4000/6396 checked (29.13s), sols=0
+  progress: 5000/6396 checked (38.79s), sols=0
+  progress: 6000/6396 checked (42.85s), sols=0
+Independent verifier checked 6396 M-configs (c=2:6342 c=3:54 ) in 46.16s: EXTENDABLE SOLUTIONS = 0
+[INDEPENDENT VERIFICATION PASS] ZERO extendable solutions across all 6,396 surviving M-configs!

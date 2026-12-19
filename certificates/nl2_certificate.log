@@ -1,0 +1,4 @@
+Audited NL-2 Exact Solver (4 cores): cand4=113, cand_big=938
+c=5 (m=14, g=3): nodes_m4=268346 valid_m4=17520 valid_M=0 FULL_SOLS=0 time=0.03s
+c=4 (m=13, g=4): nodes_m4=1386791 valid_m4=71880 valid_M=0 FULL_SOLS=0 time=0.20s
+c=3 (m=12, g=5): nodes_m4=1811053 valid_m4=265320 valid_M=480 FULL_SOLS=0 time=21.68s

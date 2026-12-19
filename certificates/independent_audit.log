@@ -1,0 +1,17 @@
+=========================================================================
+INDEPENDENT ADVERSARIAL AUDIT: C(26, 9, 3) = 39
+=========================================================================
+[AUDIT PASS 1] Both 39-block coverings exhaustively verified (2600/2600 triples).
+[AUDIT PASS 2a] Multi-edges e_{x,p} in {2,3} inside D_13 rigorously ruled out for all |X| in {1..4}.
+[AUDIT PASS 2b] Exact upper bound on s = e(x, D13) by |X|: {1: 0, 2: 0, 3: 1, 4: 1}
+  [ELIMINATED] P1: 22x13 + 4x14          : min e(D13,X) =  66 > max sum_{z in X} e(z) = 48 (margin +18)
+  [ELIMINATED] P2: 23x13 + 2x14 + 1x15   : min e(D13,X) =  69 > max sum_{z in X} e(z) = 44 (margin +25)
+  [ELIMINATED] P3: 24x13 + 2x15          : min e(D13,X) =  96 > max sum_{z in X} e(z) = 40 (margin +56)
+  [ELIMINATED] P4: 24x13 + 1x14 + 1x16   : min e(D13,X) =  96 > max sum_{z in X} e(z) = 40 (margin +56)
+  [ELIMINATED] P5: 25x13 + 1x17          : min e(D13,X) = 100 > max sum_{z in X} e(z) = 36 (margin +64)
+[AUDIT PASS 2c] ALL FIVE frequency profiles rigorously eliminated by Dirty-Block Star Lemma!
+[AUDIT PASS 3a] Case NL-3 (m=7) verified: exact integer max sum x_M(8-x_M) = 102 < 105.
+[AUDIT PASS 3b] Case NL-3 (m=6) verified: 14 < 15 slots for any degree-4 point of M.
+[AUDIT PASS 3c] Case NL-3 (m=5, k=2) exhaustively verified: ALL (m9..m12) tuples impossible!
+[AUDIT PASS 4] All audited components PASS with ZERO gaps!
+=========================================================================

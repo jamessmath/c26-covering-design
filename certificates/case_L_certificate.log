@@ -1,0 +1,21 @@
+=================================================================
+PART 1: EXACT EXHAUSTIVE PROOF FOR CASE L (H IS LINEAR, tau(H)=4)
+=================================================================
+  Seed A (4 concurrent, union=9): |cands|=32, #maximal linear extensions=8, sizes=[13]
+    [PROVED] EVERY maximal linear extension of Seed A (4 concurrent, union=9) is a complete PG(2,3) (size 13)!
+  Seed B (3 concurrent, union=7): |cands|=14, #maximal linear extensions=2, sizes=[13]
+    [PROVED] EVERY maximal linear extension of Seed B (3 concurrent, union=7) is a complete PG(2,3) (size 13)!
+  Seed C (general pos, union=6): |cands|=0, #maximal linear extensions=1, sizes=[5]
+    WARNING: found 1 maximal linear cliques of size < 13! Checking if they can extend to (25,8,2)...
+      size=5
+
+Checking Claim 1b: Can ANY set S in F (size 5..8) NOT contain a line of PG(2,3)?
+  Size 5 containing NO line of PG(2,3): count=1170, min PG(2,3) lines missed = 1
+  Size 6 containing NO line of PG(2,3): count=1248, min PG(2,3) lines missed = 0
+  Size 7 containing NO line of PG(2,3): count=702, min PG(2,3) lines missed = 0
+  Size 8 containing NO line of PG(2,3): count=117, min PG(2,3) lines missed = 1
+
+Checking A^{-1} integrality for blocking sets of size 6, 7, 8 (containing no line) and size 5 (missing >=1 line):
+  Non-trivial blocking sets of PG(2,3) of size 6: 234
+  Non-trivial blocking sets of PG(2,3) of size 7: 234
+  Non-trivial blocking sets of PG(2,3) of size 8: 0
