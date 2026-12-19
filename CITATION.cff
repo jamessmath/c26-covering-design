@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this proposed computer-assisted proof as a work awaiting review. Its Lean exactness theorem assumes Link13Classification."
+title: "C(26,9,3) = 39 — A Proposed Computer-Assisted Proof"
+type: software
+authors:
+  - given-names: James
+    family-names: "S."
+version: "0.1.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/jamessmath/c26-covering-design"
+keywords:
+  - covering designs
+  - triple covering number
+  - finite geometry
+  - computer-assisted proof
+  - Lean 4
