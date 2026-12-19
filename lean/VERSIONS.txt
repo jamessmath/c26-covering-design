@@ -1,0 +1,8 @@
+C26_Lean Partial Formalization (v1) Environment & Versions
+Author: James S.
+Date: 2026-12-19
+Lean: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake: Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Elan: elan 4.5.0 (36ddaff58 2026-11-30)
+External Dependencies: None (packages: [] in lake-manifest.json; pure Lean 4.19.0 core Init)
+CPU Worker Cap: 4 local CPU workers maximum

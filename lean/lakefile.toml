@@ -1,0 +1,6 @@
+name = "C26_Lean"
+version = "0.1.0"
+defaultTargets = ["C26Lean"]
+
+[[lean_lib]]
+name = "C26Lean"
