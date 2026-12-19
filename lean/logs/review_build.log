@@ -1,0 +1,58 @@
+✔ [2/12] Built C26Lean.Defs
+✔ [3/12] Built C26Lean.FinSum
+✔ [4/12] Built C26Lean.ClosingArithmetic
+✔ [5/12] Built C26Lean.Counting
+✔ [6/12] Built C26Lean.Link13
+✔ [7/12] Built C26Lean.PG23Rigidity
+✔ [8/12] Built C26Lean.UpperBound
+✔ [9/12] Built C26Lean.DirtyBlockStar
+✔ [10/12] Built C26Lean
+ℹ [12/12] Built C26Lean.AxiomAudit
+info: ././././C26Lean/AxiomAudit.lean:13:0: 'C26.blockCard_eq_imp_exists_nodup' depends on axioms: [propext]
+info: ././././C26Lean/AxiomAudit.lean:14:0: 'C26.covers_of_ordered' does not depend on any axioms
+info: ././././C26Lean/AxiomAudit.lean:15:0: 'C26.no_covering_zero' does not depend on any axioms
+info: ././././C26Lean/AxiomAudit.lean:16:0: 'C26.Covering26_9_3.pad' depends on axioms: [propext]
+info: ././././C26Lean/AxiomAudit.lean:17:0: 'C26.no_covering_le_38_of_no_38' depends on axioms: [propext]
+info: ././././C26Lean/AxiomAudit.lean:20:0: 'C26.cover39_card_eq' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:21:0: 'C26.cover39_covers_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:22:0: 'C26.cover39' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:23:0: 'C26.exists_covering_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:26:0: 'C26.closing_cut_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:27:0: 'C26.closing_cut_margin' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:28:0: 'C26.profile_P1_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:29:0: 'C26.profile_P2_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:30:0: 'C26.profile_P3_P4_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:31:0: 'C26.profile_P5_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:32:0: 'C26.local_cap_audit_equality_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:33:0: 'C26.local_cap_audit_summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:34:0: 'C26.local_cap_audit_per_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:35:0: 'C26.local_cap_audit_per_position_le2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:36:0: 'C26.conditional_closing_contradiction' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:39:0: 'C26.pairMult_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:40:0: 'C26.sum_pairMult_eq_eight_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:41:0: 'C26.eight_mul_deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:42:0: 'C26.deg_ge_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:43:0: 'C26.pointExc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:44:0: 'C26.sum_deg_eq_342' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:45:0: 'C26.sum_degExc_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:46:0: 'C26.numExc_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:47:0: 'C26.blockCard_isReg_eq' depends on axioms: [propext, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:48:0: 'C26.eIn_add_eOut_of_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:49:0: 'C26.cut_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:52:0: 'C26.mkLink13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:53:0: 'C26.mkLink13_deg_eq_pairMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:54:0: 'C26.mkLink13_inter_eq_tripleMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:57:0: 'C26.pg23_line_card' does not depend on any axioms
+info: ././././C26Lean/AxiomAudit.lean:58:0: 'C26.pg23_point_deg' does not depend on any axioms
+info: ././././C26Lean/AxiomAudit.lean:59:0: 'C26.pg23_inter_eq_one' does not depend on any axioms
+info: ././././C26Lean/AxiomAudit.lean:60:0: 'C26.three_mul_lineMult_add_lineExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:61:0: 'C26.count_singleton_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:62:0: 'C26.pg23_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:63:0: 'C26.inter_eq_one_or_four_of_deg4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:64:0: 'C26.point_deg_eq_four_add_dirtyExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:65:0: 'C26.count_inA_eq_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:68:0: 'C26.tripleMult_one_or_four_of_pairExc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:69:0: 'C26.regular_eIn_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:70:0: 'C26.conditional_no_covering_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././C26Lean/AxiomAudit.lean:71:0: 'C26.conditional_C26_9_3_eq_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
