@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The triple covering number C(26,9,3) — A Lean 4 proof by classifying minimum-degree links"
+  description: "A Lean 4 formalization proving that the minimum number of 9-element blocks in a triple covering design on 26 points is 39, by classifying minimum-degree links. The formal development replaces an external numerical proof with Lean proofs and a verified search."
+  authors:
+    - "James S. (research direction)"
+    - "Neon (AI agent; proof, formalization, and drafting)"
+    - "ChatGPT (AI assistant; checks, corrections, and manuscript preparation)"
+  responsible_maintainers:
+    - "James S."
+  license: "MIT (original code), CC BY 4.0 (manuscript)"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "The triple covering number C(26,9,3) — A Lean 4 proof by classifying minimum-degree links"
+    authors:
+      - "James S."
+    id: "https://doi.org/10.5281/zenodo.25433971"
+    type: "article"
+    location: "Version 1.0.0, Sections 1 to 8, formalization/C26_Lean_Review_RC1.zip, formal proof declaration C26.C26_9_3_eq_39"
+    relationship: "formalizes"
+    note: "The co-developed manuscript describes both the earlier computational argument and the Lean proof."
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B05"
+
+status:
+  scope: "Formalizes C(26,9,3) = 39, including the existence and lower-bound result stated by C26.C26_9_3_eq_39."
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "C26.C26_9_3_eq_39"
+      file: "C26_Lean/C26Lean/Theorem2.lean"
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Neon"
+      tool_setup: "Lean 4 formalization and verified search; model version not supplied."
+      prompting_notes: "Human-directed research. Neon developed the proof, formalization, and drafting."
+    - method: "copilot"
+      framework: "ChatGPT"
+      tool_setup: "Model version not supplied."
+      prompting_notes: "Contributed checks, corrections, and manuscript preparation."
+  notes: "Human directed the research. Model versions and project costs were not supplied."
+
+fidelity:
+  divergences: "Sections 2 through 5 include historical computations. Section 8 describes the formal approach, which replaces some enumerations with arithmetic and uses a kernel-checked refutation for intersection two."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No independent human review is claimed."
+
+alignment:
+  namespace: "C26"
+  statements:
+    - source: "The claim C(26,9,3) = 39"
+      lean: "C26.C26_9_3_eq_39"
+      module: "C26_Lean/C26Lean/Theorem2.lean"
+      status: "proved"
+      note: "The named file is inside formalization/C26_Lean_Review_RC1.zip."
+
+acknowledgements: "Human-directed research; proof and formalization by Neon, with checks, corrections, and manuscript preparation contributions from ChatGPT."
