@@ -1,0 +1,222 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183754}\definecolor{accent}{HTML}{006960}
+\hypersetup{colorlinks=true,allcolors=accent,pdfauthor={James S.},pdftitle={The triple covering number C(26,9,3)}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}TRIPLE COVERINGS \quad / \quad VERSION 1.0.0}
+\fancyhead[R]{\small 19 December 2026}\fancyfoot[L]{\small\color{accent}Lean 4.19.0 \quad / \quad Pending expert review}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par{\bfseries\color{accent}#1}\enspace}
+\newcommand{\PG}{\mathrm{PG}(2,3)}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+{\LARGE\bfseries\color{ink} The triple covering number \(C(26,9,3)\)}\par
+{\large A Lean 4 proof by classifying minimum-degree links}\par
+\medskip
+\textbf{James S.}\quad\textcolor{accent}{\href{https://github.com/jamessmath/c26-covering-design/tree/main/formalization}{Formal proof and reproducibility materials}}\par
+\medskip
+\textbf{Abstract.} Exactly 39 nine-element subsets of a 26-element set are needed to cover every triple. In a hypothetical covering with 38 blocks, at least 22 points occur in precisely 13 blocks. We classify their links using the projective plane of order three. Comparing links forces at least 66 excess pair incidences across a cut of capacity at most 48. We formalize the construction, the classification and the lower bound in Lean 4.19.0. The kernel checks the finite refutations used in the classification.
+
+\sect{1. The four extra incidences}
+Write \(C(v,k,t)\) for the least number of \(k\)-subsets of a \(v\)-set that together contain every \(t\)-subset. We allow repeated blocks, which cannot improve a minimum.
+
+\sub{Theorem.} \(C(26,9,3)=39\).
+
+Section 7 gives the construction. For the lower bound assume there are 38 blocks, padding a smaller covering if needed. Write \(r_x\) for the number through \(x\) and \(\lambda_{xy}\) for the number through two distinct points. Each pair needs at least four blocks since each supplies only seven of the 24 possible third points. Consequently
+\[
+ 8r_x=\sum_{y\ne x}\lambda_{xy}\ge100,\qquad r_x\ge13,\qquad
+ \sum_x(r_x-13)=38\cdot9-26\cdot13=4.
+\]
+Let \(D\) consist of the regular points of degree 13 and \(X\) of the remaining points. Put \(h=|X|\), so \(1\le h\le4\). Define \(e_{xy}=\lambda_{xy}-4\) for distinct points and \(e_{xx}=0\). The weighted degree is
+\[
+ e(x)=\sum_y e_{xy}=4+8(r_x-13).
+\]
+The total weight \(E\) between \(D\) and \(X\) is at most \(\sum_{z\in X}e(z)=4h+32\).
+The key is to show that every regular point sends at most one unit of its four to other regular points. This will force \(E\ge3(26-h)\).
+
+\sub{The link at \(x\in D\).} Label its 13 incident blocks by coordinates. For each other point \(y\), let \(S_y\) be the coordinates on which it occurs. These 25 indexed rows intersect pairwise by triple coverage. Each coordinate occurs eight times and each row has size at least four. Thus \(\sum_y(|S_y|-4)=13\cdot8-25\cdot4=4\).
+
+\newpage
+\sect{2. The link classification and a transversal bound}
+\sub{Link classification theorem.} For every family of 25 rows satisfying the preceding conditions, one can relabel the 13 coordinates so that every row contains a translate of \(\{0,1,3,9\}\) modulo 13. These translates are the lines of our model of \(\PG\).
+
+Sections 2--5 present the original computational argument. Section 8 explains the separate Lean proof, which replaces several enumerations. We work within one link until Section 6. Let \(H\) be the distinct four-element rows, keeping multiplicities in all incidence counts. At most four rows are larger. For any indexed four-row \(A\),
+\[
+ \sum_{B\ne A} (|A\cap B|-1)=4\cdot7-24=4,
+\]
+where the sum omits only the chosen index. In particular each four-row has multiplicity at most two. We first prove that no three coordinates meet all of \(H\).
+
+\sub{The nine cases.} Fix three coordinates \(T\). Group rows by their intersection with \(T\), called their mask. Write \(m\) for the empty-mask count, \(b_{ij}\) for the three double-mask counts, and \(c\) for the full-mask count. The singleton counts are \(8-c-\sum_{j\ne i}b_{ij}\). Counting incidences on \(T\) gives
+\[
+ m=1+\sum_{i<j}b_{ij}+2c.
+\]
+If \(T\) meets \(H\), all \(m\) missing rows have size at least five. Hence \(m\le4\). On each of the ten outside coordinates enumerate integers \(a_I\) from zero up to the population of mask \(I\), with \(\sum_I a_I=8\). For this coordinate put \(u=a_\emptyset\) and score \(\sum a_Ia_J\) over unordered disjoint nonempty masks. The total score must reach the number of row pairs of those types.
+
+\sub{Recurrence.} Start at zero and add one coordinate at a time, retaining the greatest cumulative score at each cumulative \(u\). Require \(\sum u\ge5m\). For \(m=4\) retain also the sums of \(u(8-u)\), of the double-mask counts and of the full-mask counts. The final totals must be at least 84, exactly \(2\sum b_{ij}\), and exactly \(c\), respectively, with \(\sum u=20\). Indeed the four missing rows must each meet 21 others, and all other rows have size four. This relaxation permits repetition of covered pairs, so its maxima are upper bounds.
+\begin{center}\small
+\begin{tabular}{cccrr@{\qquad}cccrr}
+\toprule
+\(m\)&\(b\)&\(c\)&Max.&Need&\(m\)&\(b\)&\(c\)&Max.&Need\\\midrule
+1&000&0&185&192&4&003&0&125&129\\
+2&001&0&165&169&4&012&0&125&127\\
+3&002&0&145&148&4&111&0&122&126\\
+3&011&0&145&147&4&001&1&124&127\\
+3&000&1&145&147&&&&&\\\bottomrule
+\end{tabular}
+\end{center}
+Here \(b\) lists the three counts in increasing order. All nine maxima fall short. Every four-row meets all the others, so the transversal number of \(H\) is four.
+
+\newpage
+\sect{3. Excluding a three-coordinate intersection}
+Suppose \(A=T\cup\{a\}\) and \(B=T\cup\{b\}\) are distinct four-rows with \(|T|=3\). The \(m\) rows \(M\) missing \(T\) contain both \(a,b\). Since \(c\ge2\) and \(a\) occurs eight times, \(5\le m\le7\). Let \(R\) be the eight remaining coordinates.
+
+\sub{Seven or six missing rows.} For \(m=7\), both \(a,b\) are saturated. At least \(7(25-7-c)\ge105\) pairs must meet on \(R\), since \(c\le3\). If \(u_i\) counts members of \(M\) at \(i\in R\), then \(\sum u_i\le18\). Balancing these integers gives \(\sum u_i(8-u_i)\le 2\cdot15+6\cdot12=102\). For \(m=6\), at least one missing row has size four. Its two coordinates in \(R\) can meet at most 14 of the 17 rows outside \(M,A,B\), and \(a,b\) can meet at most two more.
+
+\sub{Five missing rows.} Now \(c=2\). The other 18 rows \(G\) form three singleton-mask groups of six. Each of \(a,b\) occurs on two of these rows. Let \(P\) be their union and \(k\ge1\) the number of four-rows in \(M\). Each such four-row has just 14 other slots on its two coordinates in \(R\) to meet \(G\setminus P\). Thus \(|P|=4\), each of the \(k\) pairs of coordinates partitions \(G\setminus P\), and all \(2k\) coordinates are distinct. For \(k\ge3\) this leaves too few coordinates for the larger rows, or \(2k>8\).
+
+For \(k=2\) the four remaining coordinates have at most 23 slots for \(G\) since three larger missing rows use at least nine. Let \(t\) count coordinates carrying all three. Each row of \(P\) needs two slots. At most \(5t\) of the other 14 rows can meet all three in a single slot. For \(t\le2\) this costs at least \(8+14+4=26\) slots. For \(t=3\) all 18 rows must use at least one of the 15 slots on those coordinates. Four such coordinates would exceed the size budget.
+
+\sub{The finite check for \(k=1\).} The four remaining missing rows each use three of the six remaining coordinates. All rows in \(G\) use two of these six. Enumerate six four-bit columns with each bit set three times, up to permutations of columns and bits. There are 40 types. For column \(i\) let \(q_i\) be eight minus its bit count. Assign the 14 ordinary rows to coordinate pairs whose masks together contain every bit. Assign the four rows of \(P\) to pairs with total multiplicity \(w_{ij}\le q_i+q_j-12\), since they must meet at least 11 other-group rows there. Fill all capacities exactly.
+
+At least \(108-2-2\cdot16=74\) distinct cross-group pairs must be covered here. A column of capacity \(q\) contributes at most \(f(q)=\lfloor q^2/3\rfloor\). For each pair sharing \(w\) rows, minimize over group splits \(a+b+c=w\) the duplicate count \(ab+ac+bc\) plus both columns' deficits from \(f\) when their group counts dominate that split. Subtract these losses for a maximum-weight matching of coordinate pairs to avoid double counting. No assignment reaches 74 in \file{prove_NL3_k1_finish.py}.
+
+\newpage
+\sect{4. Excluding a two-coordinate intersection}
+Suppose \(A=\{0,1,2,3\}\) and \(B=\{0,1,4,5\}\) occur. Group rows by membership in 0 and 1. Let \(C\) contain both, \(G_0,G_1\) contain just the indicated coordinate, and \(M\) contain neither. Their sizes are
+\[
+ |C|=c,\qquad |G_0|=|G_1|=g=8-c,\qquad |M|=9+c.
+\]
+Here \(2\le c\le5\), since each other member of \(C\) contributes at least one unit to the four-unit intersection budget of \(A\). Every member of \(M\) meets both pairs \(\{2,3\},\{4,5\}\).
+
+\sub{Generating \(M\).} Enumerate multisets of \(9+c\) rows on coordinates 2 through 12 of sizes four to eight, spending at most four units above size four. Enforce pairwise intersection and Section 3 for four-rows. After \(A,B\), capacities are seven on the distinguished pairs and eight elsewhere. Reject a negative capacity. Each selected row must have enough unused slots on its support to meet every remaining row. With \(v_i\) unused slots at coordinate \(i\), require
+\[
+ \sum_i\min\{g^2,\lfloor v_i^2/4\rfloor\}\ \ge\ g^2 .
+\]
+Indeed every pair from \(G_0\times G_1\) must meet outside 0 and 1. Splitting \(v_i\) slots as evenly as possible gives the indicated upper bound.
+
+\sub{Symmetry and completeness.} The two distinguished pairs can be exchanged and flipped, and the other seven coordinates permuted, giving \(8\cdot7!=40{,}320\) permutations. Choose a four-row using as many distinguished coordinates as possible. The three initial forms use four, three or two. With this row fixed, choose the earliest occupied orbit of the remaining four-rows and move one row to its representative. Repeat with the stabilizer of both chosen rows. All later choices retain possible repetitions. There are at least \(9+c-4\) four-rows, so these choices always exist.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\(c\)&Orbit tasks&Retained \(M\) lists&Second enumeration&Extensions\\\midrule
+5&34&0&0&0\\
+4&71&0&0&0\\
+3&83&54&464&0\\
+2&83&6,342&21,680&0\\\bottomrule
+\end{tabular}
+\end{center}
+The second enumeration orders rows by size and bit mask and orders interchangeable columns lexicographically, with earlier bits set first. Swapping inverted adjacent columns lowers the first affected mask. Re-sorting rows cannot increase the list. Thus a least list survives. Expanding the first lists under the group and applying this convention gives exactly the second lists, including equivalent representatives.
+
+\sub{Extension.} Fill \(C\setminus\{A,B\}\), then \(G_0,G_1\), meeting all of \(M\), respecting capacities and intersecting across the groups. A separate checker permits even three-coordinate intersections in this completion. None of the 6,396 inputs extends.
+
+\newpage
+\sect{5. From linear rows to a projective plane}
+Distinct members of \(H\) now meet in exactly one coordinate. Fix \(E_0=\{0,1,2,3\}\in H\). For each \(i\in E_0\), the other three coordinates fail to meet some member of \(H\) by Section 2. So there are four further rows \(\{i\}\cup F_i\) with \(F_i\) triples outside \(E_0\) meeting pairwise in one point.
+
+\sub{Completing the lines.} If four triples share a point the other eight positions are distinct. If just three share a point, the fourth meets each at a separate point. Otherwise the six pairwise intersections are distinct and fill all positions. These are the only seeds up to relabelling. In each case list the four-subsets meeting every seed row exactly once. Join candidates meeting exactly once and enumerate all maximal cliques.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Seed&Candidates&Maximal families&Lines per family\\\midrule
+Four concurrent&32&8&13\\
+Three concurrent&14&2&13\\
+No three concurrent&0&1&5\\\bottomrule
+\end{tabular}
+\end{center}
+The last family misses three coordinates. Each could appear in at most four larger rows, short of eight. For the ten complete families, \file{audit/plane_bridge.py} constructs coordinate bijections to the cyclic lines. It extends a map one coordinate at a time, requiring equal multisets of line traces on matched coordinates, then compares the full line sets. Thus every four-row is a line in one common plane.
+
+\sub{Larger rows.} Let \(A\) be the point-by-line incidence matrix of this plane. Then \(AA^{\mathsf T}=3I+J\) and \(A^{-1}=A^{\mathsf T}/3-J/12\). From each row containing a line choose one base line. Write \(n\) for the line multiplicities, \(a\) for the vector of extra incidences beyond chosen lines, and \(U_1,\ldots,U_j\) for the rows containing no line. Necessarily
+\[
+ \sum_i(|U_i|-4)+\sum_p a_p=4,\qquad
+ n=A^{-1}\Big(8\mathbf1-a-\sum_i\mathbf1_{U_i}\Big).
+\]
+For \(j>0\) the possible size lists, with remaining cost assigned to \(a\), are
+\[
+ 8,\ 7,\ 75,\ 6,\ 65,\ 655,\ 66,\ 5,\ 55,\ 555,\ 5555,
+\]
+where digits denote individual sizes. Enumerate intersecting non-line rows of those sizes and nonnegative vectors \(a\). Require integral nonnegative \(n\). Each \(U_i\) must also satisfy
+\(\sum_{L\cap U_i=\emptyset} n_L\le\sum_{p\in U_i}a_p\), since each missed base line needs a separate extra incidence. \par The corrected \file{certify_claim1b_all.cpp} finds zero survivors. Its residue filter follows by summing the incidence equation over each line, giving total removed incidence \(1+j\bmod 3\). This proves the classification subject to the stated finite checks.
+
+\newpage
+\sect{6. Comparing links and closing the cut}
+\sub{Rigidity.} With no non-line rows, \(\sum_p a_p=4\). Inverting the incidence matrix gives
+\[
+ 3n_L+\sum_{p\in L}a_p=7 .
+\]
+Every line sum is one or four. They total 16 since every coordinate is on four lines. Thus a unique line \(L_0\) has sum four, all extras lie on it, and each of its four coordinates carries one extra by intersection with another line. The line \(L_0\) is chosen once and every other line twice.
+
+Return to a regular point \(x\). Let \(w\) be the point whose row has base \(L_0\). It has no extra incidence because it already occupies that whole line. The four blocks of \(L_0\) take the form
+\[
+ B_r=\{x,w\}\cup A_r\cup\{p_r\},\qquad 1\le r\le4.
+\]
+The three other lines through coordinate \(r\) each supply two points, forming \(A_r\). These six-sets partition the 24 points other than \(x,w\). The extra point \(p_r\) lies outside this block's base set. Each \(y\ne x\) occurs as an extra precisely \(e_{xy}\) times.
+
+\sub{A constraint from another link.} Suppose \(p=p_r\) is regular. For regular \(u\in A_r\) with \(e_{xu}=0\), the triple \(x,u,p\) occurs exactly twice. The base lines of \(u,p\) in the link of \(x\) intersect once away from \(r\), and \(p\) occurs additionally at \(r\). No other extra can meet the line of \(u\), which meets \(L_0\) only at \(r\). If \(e_{up}=0\), the rows of \(x,p\) in the link of \(u\) would both be lines, meeting once or four times. This contradicts multiplicity two. Hence \(e_{up}\ge1\). Likewise if \(w\) is regular and \(e_{xp}=1\), the triple \(x,w,p\) occurs twice, forcing \(e_{wp}\ge1\).
+
+\sub{At most one regular extra.} Let \(s\) count positions with regular \(p_r\), counting repetitions. Let \(x_r=|A_r\cap X|\) and let \(n_r\) count regular \(u\in A_r\) with \(e_{xu}>0\). At each regular extra position, put \(k=e_{xp_r}\ge1\). The preceding constraint gives
+\[
+ 4=e(p_r)\ge k+6-x_r-n_r,\qquad
+ 3s\le\sum_{r:\,p_r\in D}(x_r+n_r)\le h-\mathbf1_{w\in X}+s.
+\]
+The last inequality uses disjointness and \(\sum n_r\le s\). If \(s\ge2\), equality forces \(s=2,\ h=4,\ w\in D\) and \(k=1\) at both positions. The extra contribution from \(w\) makes equality impossible. Thus \(s\le1\).
+
+Every regular point therefore sends at least three units of excess to \(X\). Section 1 now yields the contradiction
+\[
+ \boxed{\quad 66\le3(26-h)\le E\le4h+32\le48.\quad}
+\]
+
+\newpage
+\sect{7. A 39-block witness and reproducibility}
+\sub{Three orbits.} Number the points from 1 to 26. Let \(\sigma\) be the product of the two cycles \((1\,2\,\ldots\,13)(14\,15\,\ldots\,26)\). For each row below take the 13 images under \(\sigma^t\), \(0\le t<13\).
+\begin{center}
+\begin{tabular}{crrrrrrrrr}
+\toprule
+Orbit&\multicolumn{9}{c}{Base block}\\\midrule
+1&2&7&13&14&19&20&21&23&24\\
+2&1&2&4&5&8&13&18&24&26\\
+3&2&4&11&12&14&17&19&21&26\\\bottomrule
+\end{tabular}
+\end{center}
+The 39 distinct blocks contain 2,132 triples once, 364 twice and 104 four times. The counts sum to \(2,600=\binom{26}{3}\). The weighted sum is \(3,276=39\binom93\). The Lean witness uses labels 0 through 25, obtained by subtracting one.
+
+\sub{The formal statement.} In \file{Defs.lean}, a covering is an indexed family of Boolean membership functions on \file{Fin 26}. Each has exactly nine true values. Every triple of pairwise distinct points must occur in some member. In \file{Theorem2.lean} the result has the following type, written here in mathematical notation:
+\[
+ \operatorname{Nonempty}(\mathcal C(39))\ \land\
+ \forall b\in\mathbb N,\quad b\le 38\ \Longrightarrow\ \neg\operatorname{Nonempty}(\mathcal C(b)),
+\]
+where \(\mathcal C(b)\) denotes \file{Covering26_9_3 b}. The upper bound checks the displayed construction on increasing triples and proves that this suffices for all orders. The lower bound allows repeated blocks, so padding a smaller nonempty family to 38 blocks preserves coverage. A separate lemma excludes the empty family.
+
+\sub{What changed since the first version.} The \href{https://doi.org/10.5281/zenodo.25417470}{earlier release} gave a conditional Lean deduction and external programs for the link classification. In this version, \file{link13_classification} supplies that hypothesis for every link. The resulting \file{C26.C26_9_3_eq_39} has no premises. The earlier programs remain available for comparison. A reader can check the theorem without running them.
+
+\sub{Scope.} The certificate establishes the mathematical statement above. Questions of priority and independent expert review remain separate. We make no priority claim.
+
+\newpage
+\sect{8. How Lean checks the classification}
+\sub{Reduction.} Two four-element rows intersect in one, two, three or four coordinates. Intersection four means equality, which is allowed. In the three-coordinate case, the formal proof uses incidence counts and integer inequalities in place of the last enumeration in Section 3. In the linear case, the four-rows have at least 11 distinct supports because there are at least 21 indexed four-rows and each support occurs at most twice. A coordinate on four distinct supports exists by counting their incidences. The proof extends this configuration to a projective plane and uses arithmetic to show that every larger row contains a line. The transversal bound of Section 2 is verified separately.
+
+\sub{Two-coordinate case.} Use the partition of Section 4. On the seven coordinates outside \(A\cup B\), a coordinate used by \(x\) rows of \(M\) supplies at most \(x(8-x)\le16\) intersections between those rows and the remaining rows other than \(A,B\). Accounting for the four distinguished coordinates as well gives the following incompatible bounds in the bridge lemma.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Case & Required & Available at most\\\midrule
+\(c=5\)&126&112\\
+\(c=4\)&130&124\\
+\(c=3\), some row of \(M\) contains \(\{2,3\}\) or \(\{4,5\}\)&132&130\\\bottomrule
+\end{tabular}
+\end{center}
+For the remaining cases the bridge chooses a lexicographically minimal representative under the allowed relabellings. It proves that an intersection of size two would give a state with \(c=2\) or \(c=3\). This step relates the finite computation to every possible link.
+
+\sub{Checking the refutations.} The checker reconstructs the available choices at each branch. It verifies the listed children and justifies pruning by symmetry, infeasible capacities or weighted inequalities. Its soundness theorem excludes a matching state whenever the check succeeds. For \(c=2\), 70 subtree checks are distributed over 12 files. The assembly proves the child counts and covers every child index. For \(c=3\) one check starts at the root. Kernel reduction verifies the concrete Boolean equalities. The proof then applies the linear classification and the cut argument of Section 6.
+
+\sub{Reproduction.} Extract \file{C26_Lean_Review_RC1.zip}. In \file{C26_Lean} with the pinned Lean 4.19.0 toolchain, run the commands below on Linux. The script serializes the large shards. Allow at least 16 GiB of available RAM.
+\begin{verbatim}
+sha256sum -c SHA256_FINAL.txt
+bash scripts/clean_rebuild.sh
+sha256sum -c SHA256_FINAL.txt
+\end{verbatim}
+The release check took 21 minutes 1 second. The largest step used 14.48 GiB. The 59 audited declarations used only subsets of \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The project has no external Lean package dependencies.
+
+\sub{Disclosure.} James S. used Neon for research, drafting and Lean development, and ChatGPT for checks, corrections and manuscript preparation. Text is licensed under CC BY 4.0 and original code under MIT.
+\end{document}
